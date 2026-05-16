@@ -7,7 +7,8 @@ import androidx.navigation.compose.rememberNavController
 import com.novachleo.assessmen2.ui.screen.addedit.AddEditScreen
 import com.novachleo.assessmen2.ui.screen.home.HomeScreen
 import com.novachleo.assessmen2.ui.screen.recyclebin.RecycleBinScreen
-
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 @Composable
 fun NavGraph() {
 
@@ -23,9 +24,23 @@ fun NavGraph() {
             HomeScreen(navController)
         }
 
-        composable(Screen.ADD_EDIT) {
+        composable(
+            route = "${Screen.ADD_EDIT}?taskId={taskId}",
+            arguments = listOf(
+                navArgument("taskId") {
+                    type = NavType.LongType
+                    defaultValue = -1L
+                }
+            )
+        ) {
 
-            AddEditScreen(navController)
+            val taskId =
+                it.arguments?.getLong("taskId") ?: -1L
+
+            AddEditScreen(
+                navController = navController,
+                taskId = taskId
+            )
         }
 
         composable(Screen.RECYCLE_BIN) {

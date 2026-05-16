@@ -19,9 +19,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.novachleo.assessmen2.R
 import com.novachleo.assessmen2.navigation.Screen
 import com.novachleo.assessmen2.ui.component.TaskItem
 import com.novachleo.assessmen2.viewmodel.TaskViewModel
@@ -42,7 +44,7 @@ fun HomeScreen(
 
             TopAppBar(
                 title = {
-                    Text("To-Do List")
+                    Text(stringResource(R.string.todo_list))
                 },
 
                 actions = {
@@ -92,8 +94,16 @@ fun HomeScreen(
 
                 TaskItem(
                     task = task,
+
                     onDelete = {
                         viewModel.deleteTask(task)
+                    },
+
+                    onEdit = {
+
+                        navController.navigate(
+                            "${Screen.ADD_EDIT}?taskId=${task.id}"
+                        )
                     }
                 )
             }

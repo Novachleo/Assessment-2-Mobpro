@@ -7,4 +7,6 @@ object Screen {
     const val ADD_EDIT = "add_edit"
 
     const val RECYCLE_BIN = "recycle_bin"
+
+    const val EDIT_TASK = "edit_task"
 }

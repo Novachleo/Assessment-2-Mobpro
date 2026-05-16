@@ -19,7 +19,9 @@ class TaskViewModel(application: Application) :
     val deletedTasks: LiveData<List<DeletedTask>> =
         dao.getDeletedTasks()
 
-
+    suspend fun getTaskById(id: Long): Task {
+        return dao.getTaskById(id)
+    }
     fun insertTask(task: Task) {
 
         viewModelScope.launch {

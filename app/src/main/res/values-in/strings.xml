@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Assessmen 2</string>
+    <string name="todo_list">Daftar Tugas</string>
+    <string name="delete">Hapus</string>
+    <string name="restore">Pulihkan</string>
+    <string name="priority">Prioritas</string>
+    <string name="add_task">Tambah Tugas</string>
+    <string name="save_task">Simpan Tugas</string>
+    <string name="title">Judul</string>
+    <string name="description">Deskripsi</string>
+    <string name="priority_hint">Prioritas</string>
+    <string name="recycle_bin">Tempat Sampah</string>
+    <string name="delete_task">Hapus Tugas</string>
+    <string name="delete_confirmation">
+        Apakah yakin ingin menghapus tugas ini?
+    </string>
+    <string name="cancel">Batal</string>
+    <string name="edit">Edit</string>
+    <string name="edit_task">Ubah Tugas</string>
+    <string name="update_task">Perbarui Tugas</string>
+</resources>

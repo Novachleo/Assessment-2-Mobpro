@@ -8,11 +8,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.novachleo.assessmen2.viewmodel.TaskViewModel
-
+import com.novachleo.assessmen2.R
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecycleBinScreen(
@@ -30,7 +31,7 @@ fun RecycleBinScreen(
 
             TopAppBar(
                 title = {
-                    Text("Recycle Bin")
+                    Text(stringResource(R.string.recycle_bin))
                 }
             )
         }
@@ -78,7 +79,7 @@ fun RecycleBinScreen(
                             }
                         ) {
 
-                            Text("Restore")
+                            Text(stringResource(R.string.restore))
                         }
                     }
                 }
