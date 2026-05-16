@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.android)
 }
 
 android {
@@ -33,6 +34,9 @@ android {
     buildFeatures {
         compose = true
     }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
 }
 
 dependencies {
@@ -46,6 +50,9 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
+    implementation(libs.androidx.compose.runtime.livedata)
+    implementation(libs.core.ktx)
+    implementation("androidx.compose.runtime:runtime-livedata")
     ksp(libs.room.compiler)
     implementation(libs.navigation.compose)
     implementation(libs.lifecycle.viewmodel.compose)
