@@ -1,72 +1,79 @@
 package com.novachleo.assessmen2.ui.component
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import com.novachleo.assessmen2.data.local.entity.Task
 import com.novachleo.assessmen2.R
+import com.novachleo.assessmen2.data.local.entity.Task
 @Composable
 fun TaskItem(
     task: Task,
-    onDelete: () -> Unit,
-    onEdit: () -> Unit
+    onClick: () -> Unit,
+    onToggleDone: () -> Unit
 ) {
-    var showDialog by remember {
-        mutableStateOf(false)
-    }
-    if (showDialog) {
-        DeleteDialog(
-            onConfirm = {
-                onDelete()
-                showDialog = false
-            },
-            onDismiss = {
-                showDialog = false
-            }
-        )
-    }
     Card(
         modifier = Modifier.fillMaxWidth()
     ) {
-
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
-            Text(
-                text = task.title,
-                style =
-                    MaterialTheme.typography.titleMedium
-            )
-            Spacer(
-                modifier = Modifier.height(8.dp)
-            )
-            Text(task.description)
-            Spacer(
-                modifier = Modifier.height(8.dp)
-            )
-            Text("${stringResource(R.string.priority)}: ${task.priority}")
-            Spacer(
-                modifier = Modifier.height(12.dp)
-            )
-            Button(
-                onClick = {
-                    showDialog = true
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+
+                horizontalArrangement =
+                    Arrangement.SpaceBetween
+            ) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable {
+
+                            onClick()
+                        }
+                ) {
+                    Text(
+                        text = task.title,
+
+                        textDecoration =
+                            if (task.isDone)
+                                TextDecoration.LineThrough
+                            else
+                                TextDecoration.None,
+
+                        style =
+                            MaterialTheme.typography.titleMedium
+                    )
+                    Spacer(
+                        modifier = Modifier.height(4.dp)
+                    )
+                    Text(task.description)
+                    Spacer(
+                        modifier = Modifier.height(4.dp)
+                    )
+                    Text(
+                        text =
+                            "${stringResource(R.string.priority)}: ${task.priority}"
+                    )
                 }
-            ) {
-                Text(stringResource(R.string.delete))
-            }
-            Spacer(
-                modifier = Modifier.height(8.dp)
-            )
-
-            OutlinedButton(
-                onClick = onEdit
-            ) {
-
-                Text(stringResource(R.string.edit))
+                IconButton(
+                    onClick = onToggleDone
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Check,
+                        contentDescription = null
+                    )
+                }
             }
         }
     }

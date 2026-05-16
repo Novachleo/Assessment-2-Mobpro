@@ -10,6 +10,8 @@ import com.novachleo.assessmen2.ui.screen.recyclebin.RecycleBinScreen
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.novachleo.assessmen2.viewmodel.ThemeViewModel
+import com.novachleo.assessmen2.ui.screen.detail.DetailScreen
+import com.novachleo.assessmen2.ui.screen.about.AboutScreen
 @Composable
 fun NavGraph(
     themeViewModel: ThemeViewModel
@@ -50,8 +52,29 @@ fun NavGraph(
         }
 
         composable(Screen.RECYCLE_BIN) {
-
             RecycleBinScreen(navController)
+        }
+        composable(Screen.ABOUT) {
+            AboutScreen(navController)
+        }
+        composable(
+            route = "detail/{taskId}",
+            arguments = listOf(
+                navArgument("taskId") {
+
+                    type = NavType.LongType
+                }
+            )
+        ) {
+
+            val taskId =
+                it.arguments?.getLong("taskId")
+                    ?: 0L
+
+            DetailScreen(
+                navController = navController,
+                taskId = taskId
+            )
         }
     }
 }

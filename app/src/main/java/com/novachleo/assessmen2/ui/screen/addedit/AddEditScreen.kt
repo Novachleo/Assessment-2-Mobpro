@@ -12,6 +12,10 @@ import com.novachleo.assessmen2.data.local.entity.Task
 import com.novachleo.assessmen2.viewmodel.TaskViewModel
 import com.novachleo.assessmen2.R
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditScreen(
@@ -53,13 +57,31 @@ fun AddEditScreen(
         topBar = {
 
             TopAppBar(
+
                 title = {
+
                     Text(
                         if (taskId == -1L)
                             stringResource(R.string.add_task)
                         else
                             stringResource(R.string.edit_task)
                     )
+                },
+
+                navigationIcon = {
+
+                    IconButton(
+                        onClick = {
+
+                            navController.popBackStack()
+                        }
+                    ) {
+
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = null
+                        )
+                    }
                 }
             )
         }

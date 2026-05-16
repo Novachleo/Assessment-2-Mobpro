@@ -20,4 +20,16 @@
     <string name="update_task">Update Task</string>
     <string name="no_task">No tasks available</string>
     <string name="add_first_task">Add your first task</string>
+    <string name="mark_done">Done</string>
+    <string name="mark_undone">Undone</string>
+    <string name="list_mode">List Mode</string>
+    <string name="grid_mode">Grid Mode</string>
+    <string name="task_detail">Task Detail</string>
+    <string name="empty_recycle_bin">Recycle bin is empty</string>
+    <string name="deleted_task_here">Deleted tasks will appear here</string>
+    <string name="about_app">About App</string>
+    <string name="developer_name">Muhammad Farelly Ridwan</string>
+    <string name="developer_nim">607062400044</string>
+    <string name="developer_class">D3IF-48-03</string>
+    <string name="app_description">Simple To-Do List application using Room Database, DataStore, and Jetpack Compose. Support language: English, Indonesia.</string>
 </resources>

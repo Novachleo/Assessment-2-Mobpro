@@ -20,4 +20,16 @@
     <string name="update_task">Perbarui Tugas</string>
     <string name="no_task">Belum ada tugas</string>
     <string name="add_first_task">Tambahkan tugas pertama</string>
+    <string name="mark_done">Selesai</string>
+    <string name="mark_undone">Belum Selesai</string>
+    <string name="list_mode">Mode List</string>
+    <string name="grid_mode">Mode Grid</string>
+    <string name="task_detail">Detail Tugas</string>
+    <string name="empty_recycle_bin">Tempat sampah kosong</string>
+    <string name="deleted_task_here"></string>
+    <string name="about_app">Tentang Aplikasi</string>
+    <string name="developer_name">Muhammad Farelly Ridwan</string>
+    <string name="developer_nim">607062400044</string>
+    <string name="developer_class">D3IF-48-03</string>
+    <string name="app_description">Aplikasi To-Do List sederhana menggunakan Room Database, DataStore, dan Jetpack Compose. Support pengaturan bahasa: Indonesia, Inggris.</string>
 </resources>

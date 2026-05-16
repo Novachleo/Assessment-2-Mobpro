@@ -39,3 +39,35 @@ fun EmptyView() {
         )
     }
 }
+
+@Composable
+fun EmptyRecycleBinView() {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+
+        horizontalAlignment =
+            Alignment.CenterHorizontally,
+
+        verticalArrangement =
+            Arrangement.Center
+    ) {
+        Text(
+            text =
+                stringResource(
+                    R.string.empty_recycle_bin
+                ),
+            style =
+                MaterialTheme.typography.headlineSmall
+        )
+        Spacer(
+            modifier = Modifier.height(8.dp)
+        )
+        Text(
+            text =
+                stringResource(
+                    R.string.deleted_task_here
+                ),
+            textAlign = TextAlign.Center
+        )
+    }
+}

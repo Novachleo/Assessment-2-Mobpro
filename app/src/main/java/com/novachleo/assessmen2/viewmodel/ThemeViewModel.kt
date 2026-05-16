@@ -22,7 +22,13 @@ class ThemeViewModel(
                 SharingStarted.WhileSubscribed(5000),
             initialValue = false
         )
-
+    val isGridMode =
+        pref.getLayoutMode.stateIn(
+            scope = viewModelScope,
+            started =
+                SharingStarted.WhileSubscribed(5000),
+            initialValue = false
+        )
     fun saveTheme(
         isDark: Boolean
     ) {
@@ -30,6 +36,15 @@ class ThemeViewModel(
         viewModelScope.launch {
 
             pref.saveTheme(isDark)
+        }
+    }
+    fun saveLayoutMode(
+        isGrid: Boolean
+    ) {
+
+        viewModelScope.launch {
+
+            pref.saveLayoutMode(isGrid)
         }
     }
 }

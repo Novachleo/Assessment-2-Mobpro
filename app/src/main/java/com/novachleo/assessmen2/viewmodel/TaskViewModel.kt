@@ -64,4 +64,15 @@ class TaskViewModel(application: Application) :
             dao.deleteDeletedTask(task)
         }
     }
+    fun toggleDone(task: Task) {
+
+        viewModelScope.launch {
+
+            dao.updateTask(
+                task.copy(
+                    isDone = !task.isDone
+                )
+            )
+        }
+    }
 }

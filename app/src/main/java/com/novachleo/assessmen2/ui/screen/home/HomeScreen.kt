@@ -1,6 +1,7 @@
 package com.novachleo.assessmen2.ui.screen.home
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -32,6 +33,17 @@ import androidx.compose.material.icons.filled.LightMode
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.novachleo.assessmen2.viewmodel.ThemeViewModel
 import com.novachleo.assessmen2.ui.component.EmptyView
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
@@ -40,9 +52,9 @@ fun HomeScreen(
 ) {
     val viewModel: TaskViewModel = viewModel()
     val tasks by viewModel.allTasks.observeAsState(emptyList())
-    val isDarkMode by
-    themeViewModel.isDarkMode
-        .collectAsStateWithLifecycle()
+    val isDarkMode by themeViewModel.isDarkMode.collectAsStateWithLifecycle()
+    val isGridMode by themeViewModel.isGridMode.collectAsStateWithLifecycle()
+    var expanded by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -62,19 +74,77 @@ fun HomeScreen(
                                 Icons.Default.LightMode
                             else
                                 Icons.Default.DarkMode,
-
                             contentDescription = null
                         )
                     }
                     IconButton(
                         onClick = {
-                            navController.navigate(Screen.RECYCLE_BIN)
+                            themeViewModel.saveLayoutMode(
+                                !isGridMode
+                            )
                         }
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Delete,
+                            painter = painterResource(
+
+                                id =
+                                    if (isGridMode)
+                                        R.drawable.baseline_view_list_24
+                                    else
+                                        R.drawable.baseline_grid_view_24
+                            ),
                             contentDescription = null
                         )
+                    }
+                    Box {
+                        IconButton(
+                            onClick = {
+
+                                expanded = true
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.MoreVert,
+                                contentDescription = null
+                            )
+                        }
+                        DropdownMenu(
+                            expanded = expanded,
+                            onDismissRequest = {
+                                expanded = false
+                            }
+                        ) {
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        stringResource(
+                                            R.string.recycle_bin
+                                        )
+                                    )
+                                },
+                                onClick = {
+                                    expanded = false
+                                    navController.navigate(
+                                        Screen.RECYCLE_BIN
+                                    )
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        stringResource(
+                                            R.string.about_app
+                                        )
+                                    )
+                                },
+                                onClick = {
+                                    expanded = false
+                                    navController.navigate(
+                                        Screen.ABOUT
+                                    )
+                                }
+                            )
+                        }
                     }
                 }
             )
@@ -95,27 +165,72 @@ fun HomeScreen(
         if (tasks.isEmpty()) {
             EmptyView()
         } else {
-            LazyColumn(
-                modifier = Modifier
-                    .padding(paddingValues)
-                    .fillMaxSize()
-                    .padding(16.dp),
+            if (tasks.isEmpty()) {
 
-                verticalArrangement =
-                    Arrangement.spacedBy(12.dp)
-            ) {
-                items(tasks) { task ->
-                    TaskItem(
-                        task = task,
-                        onDelete = {
-                            viewModel.deleteTask(task)
-                        },
-                        onEdit = {
-                            navController.navigate(
-                                "${Screen.ADD_EDIT}?taskId=${task.id}"
+                EmptyView()
+
+            } else {
+
+                if (isGridMode) {
+
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(2),
+
+                        modifier = Modifier
+                            .padding(paddingValues)
+                            .fillMaxSize()
+                            .padding(16.dp),
+
+                        horizontalArrangement =
+                            Arrangement.spacedBy(12.dp),
+
+                        verticalArrangement =
+                            Arrangement.spacedBy(12.dp)
+                    ) {
+
+                        items(tasks) { task ->
+
+                            TaskItem(
+                                task = task,
+                                onClick = {
+                                    navController.navigate(
+                                        "detail/${task.id}"
+                                    )
+                                },
+                                onToggleDone = {
+                                    viewModel.toggleDone(task)
+                                }
                             )
                         }
-                    )
+                    }
+
+                } else {
+
+                    LazyColumn(
+                        modifier = Modifier
+                            .padding(paddingValues)
+                            .fillMaxSize()
+                            .padding(16.dp),
+
+                        verticalArrangement =
+                            Arrangement.spacedBy(12.dp)
+                    ) {
+
+                        items(tasks) { task ->
+
+                            TaskItem(
+                                task = task,
+                                onClick = {
+                                    navController.navigate(
+                                        "detail/${task.id}"
+                                    )
+                                },
+                                onToggleDone = {
+                                    viewModel.toggleDone(task)
+                                }
+                            )
+                        }
+                    }
                 }
             }
         }

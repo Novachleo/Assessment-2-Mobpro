@@ -16,7 +16,8 @@ class ThemePreference(
 ) {
 
     companion object {
-
+        val IS_GRID =
+            booleanPreferencesKey("is_grid")
         val DARK_MODE =
             booleanPreferencesKey("dark_mode")
     }
@@ -26,7 +27,11 @@ class ThemePreference(
 
             it[DARK_MODE] ?: false
         }
+    val getLayoutMode: Flow<Boolean> =
+        context.dataStore.data.map {
 
+            it[IS_GRID] ?: false
+        }
     suspend fun saveTheme(
         isDarkMode: Boolean
     ) {
@@ -34,6 +39,15 @@ class ThemePreference(
         context.dataStore.edit {
 
             it[DARK_MODE] = isDarkMode
+        }
+    }
+    suspend fun saveLayoutMode(
+        isGrid: Boolean
+    ) {
+
+        context.dataStore.edit {
+
+            it[IS_GRID] = isGrid
         }
     }
 }
