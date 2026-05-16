@@ -31,37 +31,32 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.novachleo.assessmen2.viewmodel.ThemeViewModel
+import com.novachleo.assessmen2.ui.component.EmptyView
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     navController: NavController,
     themeViewModel: ThemeViewModel
 ) {
-
     val viewModel: TaskViewModel = viewModel()
     val tasks by viewModel.allTasks.observeAsState(emptyList())
     val isDarkMode by
     themeViewModel.isDarkMode
         .collectAsStateWithLifecycle()
     Scaffold(
-
         topBar = {
-
             TopAppBar(
                 title = {
                     Text(stringResource(R.string.todo_list))
                 },
-
                 actions = {
                     IconButton(
                         onClick = {
-
                             themeViewModel.saveTheme(
                                 !isDarkMode
                             )
                         }
                     ) {
-
                         Icon(
                             imageVector = if (isDarkMode)
                                 Icons.Default.LightMode
@@ -76,7 +71,6 @@ fun HomeScreen(
                             navController.navigate(Screen.RECYCLE_BIN)
                         }
                     ) {
-
                         Icon(
                             imageVector = Icons.Default.Delete,
                             contentDescription = null
@@ -85,49 +79,44 @@ fun HomeScreen(
                 }
             )
         },
-
         floatingActionButton = {
-
             FloatingActionButton(
                 onClick = {
                     navController.navigate(Screen.ADD_EDIT)
                 }
             ) {
-
                 Icon(
                     imageVector = Icons.Default.Add,
                     contentDescription = null
                 )
             }
         }
-
     ) { paddingValues ->
+        if (tasks.isEmpty()) {
+            EmptyView()
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .padding(paddingValues)
+                    .fillMaxSize()
+                    .padding(16.dp),
 
-        LazyColumn(
-            modifier = Modifier
-                .padding(paddingValues)
-                .fillMaxSize()
-                .padding(16.dp),
-
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-
-            items(tasks) { task ->
-
-                TaskItem(
-                    task = task,
-
-                    onDelete = {
-                        viewModel.deleteTask(task)
-                    },
-
-                    onEdit = {
-
-                        navController.navigate(
-                            "${Screen.ADD_EDIT}?taskId=${task.id}"
-                        )
-                    }
-                )
+                verticalArrangement =
+                    Arrangement.spacedBy(12.dp)
+            ) {
+                items(tasks) { task ->
+                    TaskItem(
+                        task = task,
+                        onDelete = {
+                            viewModel.deleteTask(task)
+                        },
+                        onEdit = {
+                            navController.navigate(
+                                "${Screen.ADD_EDIT}?taskId=${task.id}"
+                            )
+                        }
+                    )
+                }
             }
         }
     }

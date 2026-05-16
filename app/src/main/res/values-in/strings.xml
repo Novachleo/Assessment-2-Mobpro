@@ -18,4 +18,6 @@
     <string name="edit">Edit</string>
     <string name="edit_task">Ubah Tugas</string>
     <string name="update_task">Perbarui Tugas</string>
+    <string name="no_task">Belum ada tugas</string>
+    <string name="add_first_task">Tambahkan tugas pertama</string>
 </resources>
