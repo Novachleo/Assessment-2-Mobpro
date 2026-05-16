@@ -13,13 +13,30 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.novachleo.assessmen2.ui.theme.Assessmen2Theme
 import com.novachleo.assessmen2.navigation.NavGraph
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.novachleo.assessmen2.viewmodel.ThemeViewModel
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Assessmen2Theme {
-                NavGraph()
+
+            val themeViewModel: ThemeViewModel =
+                viewModel()
+
+            val isDarkMode by
+            themeViewModel.isDarkMode
+                .collectAsStateWithLifecycle()
+
+            Assessmen2Theme(
+                darkTheme = isDarkMode
+            ) {
+
+                NavGraph(
+                    themeViewModel = themeViewModel
+                )
             }
         }
     }

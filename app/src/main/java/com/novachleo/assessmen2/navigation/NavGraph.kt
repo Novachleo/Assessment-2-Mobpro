@@ -9,8 +9,11 @@ import com.novachleo.assessmen2.ui.screen.home.HomeScreen
 import com.novachleo.assessmen2.ui.screen.recyclebin.RecycleBinScreen
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import com.novachleo.assessmen2.viewmodel.ThemeViewModel
 @Composable
-fun NavGraph() {
+fun NavGraph(
+    themeViewModel: ThemeViewModel
+) {
 
     val navController = rememberNavController()
 
@@ -21,7 +24,10 @@ fun NavGraph() {
 
         composable(Screen.HOME) {
 
-            HomeScreen(navController)
+            HomeScreen(
+                navController = navController,
+                themeViewModel = themeViewModel
+            )
         }
 
         composable(

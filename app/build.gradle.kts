@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.androidx.compose.runtime.livedata)
     implementation(libs.core.ktx)
     implementation("androidx.compose.runtime:runtime-livedata")
+    implementation("androidx.compose.material:material-icons-extended")
     ksp(libs.room.compiler)
     implementation(libs.navigation.compose)
     implementation(libs.lifecycle.viewmodel.compose)

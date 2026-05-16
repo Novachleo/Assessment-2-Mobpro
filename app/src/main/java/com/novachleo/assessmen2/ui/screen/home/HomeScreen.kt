@@ -27,17 +27,22 @@ import com.novachleo.assessmen2.R
 import com.novachleo.assessmen2.navigation.Screen
 import com.novachleo.assessmen2.ui.component.TaskItem
 import com.novachleo.assessmen2.viewmodel.TaskViewModel
-
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.LightMode
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.novachleo.assessmen2.viewmodel.ThemeViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    navController: NavController
+    navController: NavController,
+    themeViewModel: ThemeViewModel
 ) {
 
     val viewModel: TaskViewModel = viewModel()
-
     val tasks by viewModel.allTasks.observeAsState(emptyList())
-
+    val isDarkMode by
+    themeViewModel.isDarkMode
+        .collectAsStateWithLifecycle()
     Scaffold(
 
         topBar = {
@@ -48,7 +53,24 @@ fun HomeScreen(
                 },
 
                 actions = {
+                    IconButton(
+                        onClick = {
 
+                            themeViewModel.saveTheme(
+                                !isDarkMode
+                            )
+                        }
+                    ) {
+
+                        Icon(
+                            imageVector = if (isDarkMode)
+                                Icons.Default.LightMode
+                            else
+                                Icons.Default.DarkMode,
+
+                            contentDescription = null
+                        )
+                    }
                     IconButton(
                         onClick = {
                             navController.navigate(Screen.RECYCLE_BIN)
